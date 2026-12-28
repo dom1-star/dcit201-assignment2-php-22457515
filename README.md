@@ -53,6 +53,8 @@ Scores can only be added through the addScore() method, which checks that the co
 - getAverage(): Calculates the average score.
 - getGrade(): Returns the grade for a course.
 
+# Expected Output for Q1
+
 Student Academic Record (Successful test)
 
 Student ID: 22457515
