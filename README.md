@@ -98,7 +98,7 @@ Private scores protected
 Student ID cannot be changed
 
 
-#  How to Run
+#  How to Run Q2
 
  Save Product.php and index.php in the same folder.
  Open the folder using XAMPP or another PHP server.
@@ -213,3 +213,126 @@ Is SmartPhone a SmartPhone? true
 
 Direct Parent Class: ElectronicItem
 
+
+##  How to Run Q3
+
+ Save PaymentMethod.php and index.php in the same folder.
+ Open the folder using XAMPP or another PHP server.
+ Run index.php in your browser.
+ 
+# Checkout Payment Methods
+
+## Description
+
+This PHP program demonstrates polymorphism using different
+payment methods in an online checkout system.
+
+The payment methods include:
+- Mobile Money
+- Card Payment
+- Cash Payment
+- Bank Transfer
+
+
+
+In this program, all payment classes implement the
+PaymentMethod interface.
+
+##  How Does checkout() Work Differently for Each Object?
+
+The checkout() function accepts any object that implements
+the PaymentMethod interface.
+
+It calls getName() and getFee() without checking the actual
+class of the object.
+
+Each payment class provides its own implementation:
+
+- MobileMoney charges 1%.
+- CardPayment charges 2.5%.
+- CashPayment charges no fee.
+- BankTransfer charges GHS 3.50.
+
+Therefore, the same checkout() function produces different
+results depending on the payment object passed to it.
+
+This is an example of polymorphism.
+
+
+
+
+
+##  Adding a New Payment Method
+
+For example, to support a GiftVoucher payment method,
+we would create a new GiftVoucher class that implements
+the PaymentMethod interface.
+
+The new class would implement:
+- getName()
+- getFee()
+
+We would not need to change the existing checkout()
+function because it already accepts any object that
+implements PaymentMethod.
+
+We would also not need to rewrite the existing payment
+classes.
+
+This makes the program easy to extend and maintain.
+
+# Expected output
+
+Campus Online Checkout
+
+PAYMENT DETAILS — GHS 200.00
+
+1. Mobile Money
+
+Payment Method: MTN Mobile Money (0241234567)
+
+Amount: GHS 200.00
+
+Fee: GHS 2.00
+
+Total: GHS 202.00
+
+2. Card Payment
+
+Payment Method: Card ending in 3456
+
+Amount: GHS 200.00
+
+Fee: GHS 5.00
+
+Total: GHS 205.00
+
+3. Cash Payment
+
+Payment Method: Cash Payment
+
+Amount: GHS 200.00
+
+Fee: GHS 0.00
+
+Total: GHS 200.00
+
+4. Bank Transfer
+
+Payment Method: GCB Bank Bank Transfer
+
+Amount: GHS 200.00
+
+Fee: GHS 3.50
+
+Total: GHS 203.50
+
+Total Fees
+
+GHS 10.50
+
+Testing Invalid Mobile Money Number
+
+Rejected successfully
+
+Invalid number rejected: Phone number must be 10 digits starting with 0.
