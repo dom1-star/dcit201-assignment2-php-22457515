@@ -336,3 +336,93 @@ Testing Invalid Mobile Money Number
 Rejected successfully
 
 Invalid number rejected: Phone number must be 10 digits starting with 0.
+
+
+##  How to Run
+
+ Save all PHP files in the same folder.
+ Create the output folder automatically by running index.php.
+ Open the project using XAMPP or another PHP server.
+ Run index.php in your browser.
+ Check the output folder for the generated reports.
+ 
+# Report Exporters
+
+## Description
+
+This PHP program demonstrates abstraction using report
+exporters.
+
+It allows student lab scores to be exported into two formats:
+
+- CSV for spreadsheets.
+- Markdown for GitHub.
+
+##  Why is export() Final?
+
+The export() method is final because the main exporting
+process should remain the same for every exporter.
+
+It performs the following steps:
+
+1. Gets the column names from the first row.
+2. Creates the header.
+3. Loops through the records.
+4. Formats each row.
+5. Adds the footer.
+
+Making it final prevents child classes from changing
+the main exporting process.
+
+##  Why are formatHeader() and formatRow() Abstract?
+
+These methods are abstract because different exporters
+format their data differently.
+
+CsvExporter separates values using commas.
+
+MarkdownExporter creates a Markdown heading and table.
+
+The abstract methods force every child class to provide
+its own implementation.
+
+##  Difference Between Interface, Abstract Class and Trait
+
+### Interface
+
+The Exportable interface defines the methods that every
+exporter must implement.
+
+It requires:
+- export()
+- getFileExtension()
+
+### Abstract Class
+
+The ReportExporter abstract class provides shared
+functionality to all exporters.
+
+It contains:
+- The title and date properties.
+- The export() method.
+- The formatFooter() method.
+- The abstract formatting methods.
+
+It also uses the Timestampable trait.
+
+### Trait
+The Timestampable trait provides reusable code.
+
+It contains the stamp() method, which returns the
+report generation date.
+
+Traits allow methods to be reused in different classes
+without requiring inheritance.
+
+
+The ReportExporter class defines the general exporting
+process without specifying exactly how every format
+should look.
+
+The child classes provide the specific formatting.
+
