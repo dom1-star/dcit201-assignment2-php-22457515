@@ -4,6 +4,8 @@ Dominic Kwabena Afum-Asifu
 
 22457515
 
+I used Ai to explain concepts and ensure I meet all requirements
+
 https://github.com/dom1-star/dcit201-assignment2-php-22457515
 
 # How to Run Q1
