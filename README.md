@@ -43,15 +43,7 @@ The scores property is private to protect students' academic results.
 
 Scores can only be added through the addScore() method, which checks that the course code and score are valid and prevents duplicate courses.
 
-## Methods Used
 
-- setName(): Sets and validates the student's name.
-- getName(): Returns the student's name.
-- addScore(): Adds a valid course score.
-- getScore(): Returns a course score.
-- getCourseCount(): Returns the number of registered courses.
-- getAverage(): Calculates the average score.
-- getGrade(): Returns the grade for a course.
 
 # Expected Output for Q1
 
@@ -104,3 +96,120 @@ Empty name rejected
 Private scores protected
 
 Student ID cannot be changed
+
+
+#  How to Run
+
+ Save Product.php and index.php in the same folder.
+ Open the folder using XAMPP or another PHP server.
+ Run index.php in your browser.
+
+# Campus Shop Products
+
+# Description
+
+This PHP program demonstrates inheritance using a campus shop
+that sells food items and electronic products.
+
+It contains four classes:
+- Product
+- FoodItem
+- ElectronicItem
+- SmartPhone
+
+
+In this program, FoodItem and ElectronicItem inherit from Product.
+
+SmartPhone inherits from ElectronicItem, which also inherits
+from Product.
+
+##  Why SmartPhone Can Use $this->name but Not $this->sku
+
+The name property is protected in the Product class.
+
+Protected properties can be accessed inside the class and
+its child classes.
+
+Therefore, SmartPhone can access $this->name through inheritance.
+
+However, sku is private in Product.
+
+Private properties can only be accessed directly inside
+the class where they are declared.
+
+Therefore, SmartPhone cannot directly access $this->sku.
+
+It can access the SKU through the public getSku() method.
+
+
+
+##  Why Cannot getSku() Be Overridden?
+
+The getSku() method is declared final in Product.
+
+The final keyword prevents child classes from overriding
+that method.
+
+### Attempted Override
+
+If we try to add this method inside FoodItem:
+
+public function getSku(): string
+{
+    return $this->sku;
+}
+
+PHP produces an error similar to:
+
+Fatal error: Cannot override final method Product::getSku()
+
+### Explanation
+
+The error occurs because getSku() was declared final in Product.
+
+A final method cannot be overridden by any child class.
+
+This protects the original implementation of the method.
+
+# Expected output for Q2
+
+Campus Shop Products
+
+Food Items
+
+Jasmine Rice 5kg (FD-001) - GHS 120.00 | Expiry Date: 2026-01-15
+
+Milo 500g (FD-002) - GHS 65.00 | Expiry Date: 2027-12-30
+
+Food Expiry Check
+
+Jasmine Rice expired: Yes
+
+
+Milo expired: No
+
+
+Electronic Item
+
+HP Laptop (EL-001) - GHS 4,500.00 | Warranty: 12 months
+
+Smartphone
+
+Samsung Galaxy (SP-001) - GHS 3,500.00 | Warranty: 24 months | Storage: 256GB
+
+Smartphone After Discount
+
+Samsung Galaxy (SP-001) - GHS 3,150.00 | Warranty: 24 months | Storage: 256GB
+
+New Price: GHS 3,150.00
+
+Inheritance Test
+
+Is SmartPhone a Product? true
+
+Is SmartPhone an ElectronicItem? true
+
+Is SmartPhone a SmartPhone? true
+
+Direct Parent Class: ElectronicItem
+
